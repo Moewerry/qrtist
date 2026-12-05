@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 32 32" role="img" aria-label="QRtist 二维码图标">
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7aa2f7"/>
+      <stop offset="100%" stop-color="#5cd9c0"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="4" fill="url(#bgGradient)"/>
+  <g fill="none" stroke="#ffffff" stroke-width="2">
+    <rect x="6" y="6" width="7" height="7" rx="1"/>
+    <rect x="19" y="6" width="7" height="7" rx="1"/>
+    <rect x="6" y="19" width="7" height="7" rx="1"/>
+  </g>
+  <g fill="#ffffff">
+    <rect x="8" y="8" width="3" height="3" rx="0.5"/>
+    <rect x="21" y="8" width="3" height="3" rx="0.5"/>
+    <rect x="8" y="21" width="3" height="3" rx="0.5"/>
+    <rect x="18" y="18" width="4" height="4" rx="0.5"/>
+    <rect x="24" y="18" width="3" height="3" rx="0.5"/>
+    <rect x="21" y="24" width="6" height="3" rx="0.5"/>
+  </g>
+</svg>

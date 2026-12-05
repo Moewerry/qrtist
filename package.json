@@ -1,0 +1,42 @@
+{
+  "name": "qr_generator",
+  "version": "1.0.0",
+  "description": "A beautiful, fully client-side QR code generator with customizable designs, logos, frames, and multiple QR types. **100% offline-capable** — no server required!",
+  "main": "index.html",
+  "scripts": {
+    "start": "vite",
+    "dev": "vite",
+    "serve": "vite preview",
+    "build": "vite build",
+    "icons": "node scripts/gen-app-icons.mjs",
+    "test": "vitest run"
+  },
+  "keywords": [
+    "qr-code",
+    "generator",
+    "customizable",
+    "offline"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.2.2",
+    "@vitejs/plugin-react": "^5.2.0",
+    "tailwindcss": "^4.2.2",
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7"
+  },
+  "dependencies": {
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "jsdom": "^20.0.3",
+    "jsqr": "^1.4.0",
+    "jszip": "^3.10.1",
+    "lucide-react": "^0.468.0",
+    "radix-ui": "^1.8.1",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "tailwind-merge": "^3.5.0",
+    "vaul": "^1.1.2"
+  }
+}

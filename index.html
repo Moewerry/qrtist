@@ -1,0 +1,167 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description"
+        content="QRtist 二维码工具，免费、纯本地生成。支持自定义配色、渐变、码点样式、外框与 Logo，免费导出 PNG 或 SVG，无需注册，二维码内容无需上传。">
+    <meta name="keywords"
+        content="QRtist,二维码生成器, 免费二维码, 自定义二维码, 带Logo二维码, 个性二维码制作, 艺术二维码, 二维码PNG, 二维码SVG, 离线二维码生成器, 二维码设计">
+    <meta name="author" content="QRtist">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#f5f7fb">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="QRtist">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="format-detection" content="telephone=no">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="QRtist｜二维码定制">
+    <meta property="og:description"
+        content="使用QRtist 二维码工具，轻松制作个性化二维码，支持自定义颜色、码点样式、外框与 Logo。本地生成，无需注册，二维码内容无需上传。">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="QRtist 二维码工具预览">
+    <meta property="og:site_name" content="QRtist">
+    <meta property="og:locale" content="zh_CN">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="QRtist｜二维码定制">
+    <meta name="twitter:description"
+        content="使用QRtist 二维码工具，轻松制作个性化二维码，支持自定义颜色、码点样式、外框与 Logo。本地生成，无需注册，二维码内容无需上传。">
+    <meta name="twitter:image:alt" content="QRtist 二维码工具预览">
+
+    <!-- Performance: warm up CDNs -->
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "QRtist",
+      "description": "一款免费、纯本地运行的二维码工具，支持自定义颜色、码点样式、外框和 Logo，并导出为 PNG 或 SVG 格式。",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CNY"
+      },
+      "featureList": [
+        "自定义配色与渐变",
+        "多种码点与外框样式",
+        "支持嵌入自定义 Logo",
+        "免费导出 PNG 与 SVG",
+        "支持离线使用 / PWA",
+        "100% 本地生成，数据不上传服务器"
+      ],
+      "browserRequirements": "需要启用 JavaScript 并使用现代浏览器。"
+    }
+    </script>
+
+    <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="./favicon.ico">
+    <link rel="icon" type="image/svg+xml" sizes="any" href="logo.svg?v=qr-simple">
+    <link rel="apple-touch-icon" sizes="180x180" href="./app-icon-180.png">
+    <title>QRtist｜二维码定制</title>
+    <style>
+        /* Keep the first paint independent of the application bundle. */
+        html { background: #f5f7fb; }
+        html[data-theme="dark"] { background: #0b1120; }
+        #startup-loader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: grid;
+            place-items: center;
+            background: #f5f7fb;
+            opacity: 1;
+            transition: opacity 220ms ease-out;
+        }
+        html[data-theme="dark"] #startup-loader { background: #0b1120; }
+        #startup-loader[data-ready] { opacity: 0; pointer-events: none; }
+        .startup-logo { width: 72px; height: 72px; overflow: hidden; border-radius: 9px; }
+        .startup-mark {
+            --fly-x: -36px;
+            --fly-y: 12px;
+            --exit-x: 12px;
+            --exit-y: -36px;
+            /* Play in every page mode, including prefers-reduced-motion.
+               640ms flights, 400ms stagger, then two seconds fully assembled. */
+            animation: startup-assemble 8s infinite both;
+        }
+        .startup-mark:nth-child(2) { --fly-x: -12px; --fly-y: -36px; --exit-x: 36px; --exit-y: 12px; animation-delay: 400ms; }
+        .startup-mark:nth-child(3) { --fly-x: 12px; --fly-y: -36px; --exit-x: -12px; --exit-y: 36px; animation-delay: 800ms; }
+        .startup-mark:nth-child(4) { --fly-x: 36px; --fly-y: -12px; --exit-x: -36px; --exit-y: 12px; animation-delay: 1200ms; }
+        .startup-mark:nth-child(5) { --fly-x: 28px; --fly-y: -28px; --exit-x: -28px; --exit-y: 28px; animation-delay: 2000ms; }
+        .startup-mark:nth-child(6) { --fly-x: 12px; --fly-y: 36px; --exit-x: -36px; --exit-y: -12px; animation-delay: 1600ms; }
+        @keyframes startup-assemble {
+            0% {
+                transform: translate(var(--fly-x), var(--fly-y));
+                visibility: visible;
+                animation-timing-function: cubic-bezier(.16, 1, .3, 1);
+            }
+            8%, 58% {
+                transform: translate(0, 0);
+                visibility: visible;
+                animation-timing-function: cubic-bezier(.7, 0, .84, 0);
+            }
+            66% { transform: translate(var(--exit-x), var(--exit-y)); visibility: hidden; }
+            100% { transform: translate(var(--fly-x), var(--fly-y)); visibility: hidden; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            /* Keep this loading indicator playing despite the app-wide rule. */
+            #startup-loader .startup-mark {
+                animation-duration: 8s !important;
+                animation-iteration-count: infinite !important;
+            }
+        }
+    </style>
+    <script>
+        (function () {
+            var saved;
+            try { saved = localStorage.getItem('qrtist_theme'); } catch (_) {}
+            var theme = (saved === 'dark' || saved === 'light') ? saved : 'light';
+            document.documentElement.setAttribute('data-theme', theme);
+            if (theme === 'dark') document.documentElement.classList.add('dark');
+        })();
+    </script>
+</head>
+
+<body>
+    <div id="startup-loader" role="status" aria-label="正在加载二维码工具">
+        <svg class="startup-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true">
+            <defs>
+                <linearGradient id="startup-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#7aa2f7" />
+                    <stop offset="100%" stop-color="#5cd9c0" />
+                </linearGradient>
+            </defs>
+            <rect width="32" height="32" rx="4" fill="url(#startup-gradient)" />
+            <g fill="#fff">
+                <g class="startup-mark">
+                    <rect x="6" y="6" width="7" height="7" rx="1" fill="none" stroke="#fff" stroke-width="2" />
+                    <rect x="8" y="8" width="3" height="3" rx=".5" />
+                </g>
+                <g class="startup-mark">
+                    <rect x="19" y="6" width="7" height="7" rx="1" fill="none" stroke="#fff" stroke-width="2" />
+                    <rect x="21" y="8" width="3" height="3" rx=".5" />
+                </g>
+                <rect class="startup-mark" x="24" y="18" width="3" height="3" rx=".5" />
+                <rect class="startup-mark" x="21" y="24" width="6" height="3" rx=".5" />
+                <rect class="startup-mark" x="18" y="18" width="4" height="4" rx=".5" />
+                <g class="startup-mark">
+                    <rect x="6" y="19" width="7" height="7" rx="1" fill="none" stroke="#fff" stroke-width="2" />
+                    <rect x="8" y="21" width="3" height="3" rx=".5" />
+                </g>
+            </g>
+        </svg>
+    </div>
+    <div id="root" aria-busy="true"></div>
+    <script type="module" src="./src/main.jsx"></script>
+</body>
+</html>

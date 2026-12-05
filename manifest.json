@@ -1,0 +1,43 @@
+{
+  "name": "QRtist - 自定义二维码生成器",
+  "short_name": "QRtist",
+  "description": "轻松制作个性二维码，支持自定义配色、码点样式、Logo 与外框",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#f5f7fb",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./app-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": [
+    "productivity",
+    "utilities"
+  ],
+  "screenshots": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 540 720'><rect fill='%23f8fafc' width='540' height='720'/><rect fill='%23fff' x='20' y='40' width='500' height='640' rx='20' stroke='%23e2e8f0' stroke-width='2'/><text x='270' y='120' font-size='32' font-weight='bold' text-anchor='middle' fill='%23000'>QR Generator</text><rect fill='%233b82f6' x='100' y='180' width='340' height='340' rx='10'/><text x='270' y='370' font-size='120' font-weight='bold' text-anchor='middle' fill='%23fff'>QR</text></svg>",
+      "sizes": "540x720",
+      "type": "image/svg+xml",
+      "form_factor": "narrow"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+# Dependencies
+node_modules/
+yarn.lock
+
+# Development
+.DS_Store
+.env
+.env.*
+!.env.example
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Build output (if using a build tool in future)
+dist/
+build/
+
+# Old / backup / temp files
+*.old
+*.bak
+*.orig
+*.tmp
+*.temp
+
+# Editor swap / backup (already partially covered)
+*~
+
+# Python cache / test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+coverage/
+
+# Virtual envs
+venv/
+ENV/
+env/
+.venv/
+
+# Misc test/debug artifacts
+test-output/
+debug.log
+*.log
+
+# Unit tests are tracked with source
+
+# Project-specific files to ignore
+refactor_complete.py
+mockup/
+
+# Superpowers planning artifacts
+.superpowers/
+docs/superpowers/plans/
+docs/superpowers/specs/
+
+# Isolated git worktrees
+.worktrees/
+
+
+# AI agent prompts (not app code)
+.github/prompts/
